@@ -4,6 +4,7 @@
   * CNF encodings
   * Pseudo-Boolean minimisation
   * Timeouts
-* Classes
+* Architecture
+
 
 
