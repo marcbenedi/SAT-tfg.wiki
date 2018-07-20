@@ -4,10 +4,5 @@
   * Pseudo-Boolean minimisation
   * Timeouts
 * Classes
-  * Formula
-  * 
-  *
-  *
-  *
-  *
+
 
