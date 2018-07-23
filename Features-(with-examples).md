@@ -70,4 +70,34 @@ Cnf result = m.getResult();
 
 ## Pseudo-Boolean minimisation
 
+### Pseudo-Boolean formula
+
+### Pseudo-Boolean constraint
+
+### Pseudo-Boolean minimisation problem
+
+### Search strategy
+
+### Solver
+
+Declaration of a problem:
+```cpp
+std::vector< PBConstraint > constraints = {
+    PBConstraint(PBFormula({1,5,3,4},{1,2,3,4}),8)
+};
+PBFormula costFunction({-15,-10,-9,-5},{1,2,3,4});
+
+BinarySearchStrategy bs;
+PBMin m = PBMin(constraints, costFunction);
+SimpleTimeoutSolver s(5,&bs,m);
+
+std::vector< int32_t > model;
+int64_t min;
+bool sat = s.run(model,min);
+```
+
 ## Timeouts
+
+### Simple Timeout Solver
+
+### General Timeout Solver
