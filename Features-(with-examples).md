@@ -33,6 +33,40 @@ a *= b; //a = a * b
 ```
 
 ## CNF encodings
+Three encodings are implemented:
+
+### [Tseytin transformation] (https://en.wikipedia.org/wiki/Tseytin_transformation)
+
+```cpp
+#include "CnfConverter.h"
+
+Formula f = ...;
+Cnf cnf = CnfConverter::tseitin(f);
+```
+
+### Extracting primes transformation
+
+```cpp
+#include "CnfConverter.h"
+#include "BDDConverter.h"
+
+Formula f = ...;
+BDD bdd = BDDConverter::convertFormula(f);
+Cnf cnf = CnfConverter::convertToCnf(bdd);
+```
+
+### Mix transformation
+
+```cpp
+#include "MixCNFConverter.h"
+#include "BDDConverter.h"
+
+Formula f = ...;
+
+MixCNFConverter m = MixCNFConverter();
+m.convert(f);
+Cnf result = m.getResult();
+```
 
 ## Pseudo-Boolean minimisation
 
