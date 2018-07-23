@@ -35,7 +35,7 @@ a *= b; //a = a * b
 ## CNF encodings
 Three encodings are implemented:
 
-### [Tseytin transformation] (https://en.wikipedia.org/wiki/Tseytin_transformation)
+### [Tseytin transformation](https://en.wikipedia.org/wiki/Tseytin_transformation)
 
 ```cpp
 #include "CnfConverter.h"
@@ -72,9 +72,33 @@ Cnf result = m.getResult();
 
 ### Pseudo-Boolean formula
 
+Pseudo-Boolean formulae are represented with the class `PBFormula`. The first parameter are the coefficients and the second one the variables.
+```cpp
+PBFormula({1,5,3,4},{1,2,3,4});
+//x_1 + 5x_2 + 3x_3 + 4x_4
+```
+As you can see, the Pseudo-Boolean formulas are linear.
 ### Pseudo-Boolean constraint
 
+Pseudo-Boolean constraints are represented with the class `PBConstraint`. The first parameter is a `PBFormula` and the second one is an `int64_t`.
+```cpp
+PBConstraint(PBFormula({1,5,3,4},{1,2,3,4}),8);
+//x_1 + 5x_2 + 3x_3 + 4x_4 <= 8
+```
+
 ### Pseudo-Boolean minimisation problem
+A Pseudo-Boolean minimisation problem has two components:
+* A set of pseudo-Boolean constraints
+* A cost function
+
+```cpp
+std::vector< PBConstraint > constraints = {
+    PBConstraint(PBFormula({1,5,3,4},{1,2,3,4}),8)
+};
+PBFormula costFunction({-15,-10,-9,-5},{1,2,3,4});
+PBMin m = PBMin(constraints, costFunction);
+
+```
 
 ### Search strategy
 
