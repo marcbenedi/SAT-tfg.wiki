@@ -101,6 +101,21 @@ PBMin m = PBMin(constraints, costFunction);
 ```
 
 ### Search strategy
+There are two search strategies:
+* Binary search
+```cpp
+#include "BinarySearchStrategy.h"
+BinarySearchStrategy bs;
+```
+* Linear search
+```cpp
+#include "LinearSearchStrategy.h"
+LinearSearchStrategy ls;
+```
+
+These strategies define the order in which the possible values are tried.
+
+For example, if the cost function of the problem is `3x+y`, the possible minimum value is between 0 and 4. For example, if the selected search strategy is Linear search, the values will be selected like `4,3,2,1,0` until the minimum satisfiable value is found or no value is satisfiable.
 
 ### Solver
 
