@@ -1,7 +1,7 @@
-# Boolean formulae
+## Boolean formulae
 
-# CNF encodings
+## CNF encodings
 
-# Pseudo-Boolean minimisation
+## Pseudo-Boolean minimisation
 
-# Timeouts
+## Timeouts
