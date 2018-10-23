@@ -6,6 +6,3 @@
   * Timeouts
 * [Architecture](https://github.com/marcbenedi/SAT-tfg/wiki/Architecture)
 * [Examples](https://github.com/marcbenedi/SAT-tfg/wiki/Examples)
-
-
-
