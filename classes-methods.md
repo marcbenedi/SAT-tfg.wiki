@@ -4,10 +4,6 @@
 static BDD convertFormula(Formula const & boolFunc)
 ```
 
-```cpp
-
-```
-
 
 ## BinarySearchStrategy
 
@@ -253,22 +249,86 @@ virtual bool run(std::vector< int32_t > & model, int64_t & min) override
 
 ## LinearSearchStrategy
 
+```cpp
+LinearSearchStrategy()
+```
 
+```cpp
+void init(const PBMin & p) override
+```
+
+```cpp
+void loop(void (Solver::*solve)(std::vector< int32_t > &, const std::vector< std::vector< int32_t > > &, bool &),std::vector< int32_t > & model, int64_t & min, bool &sat, Solver *solver, const PBMin & problem)override
+```
+
+```cpp
+void end() override
+```
 
 
 ## MixCNFConverter
 
+```cpp
+Cnf getResult()
+```
 
+```cpp
+void clear()
+```
+
+```cpp
+void convert(Formula const & f)
+```
+
+```cpp
+void setValueCover(int i)
+```
+
+```cpp
+bool worthToConvert(BDD const & bdd)
+```
 
 
 ## PBConstraint
 
+```cpp
+PBConstraint(const PBFormula & formula, int64_t k)
+```
 
+```cpp
+PBFormula getPBFormula() const
+```
+
+```cpp
+int64_t getK()
+```
+
+```cpp
+void encode(std::vector< std::vector< int32_t > > & cnf, int32_t & firstFreshVariable)
+```
+
+```cpp
+void setK(int64_t p_k)
+```
 
 
 ## PBFormula
 
+```cpp
+PBFormula(const std::vector< int64_t > & weights, const std::vector< int32_t > & literals)
+```
 
+```cpp
+std::vector< int64_t > getWeights() const
+```
+
+```cpp
+std::vector< int32_t > getLiterals() const
+```
+
+```cpp
+void addPair(int64_t weight, int32_t literal)
+```
 
 
 ## PBMin
