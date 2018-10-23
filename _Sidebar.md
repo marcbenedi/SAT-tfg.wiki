@@ -7,4 +7,4 @@
 * [Architecture](https://github.com/marcbenedi/SAT-tfg/wiki/Architecture)
 * [Examples](https://github.com/marcbenedi/SAT-tfg/wiki/Examples)
 
-[Classes and methods](https://github.com/marcbenedi/SAT-tfg/wiki/classes-methods)
+* [Classes and methods](https://github.com/marcbenedi/SAT-tfg/wiki/classes-methods)
