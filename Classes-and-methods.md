@@ -333,32 +333,137 @@ void addPair(int64_t weight, int32_t literal)
 
 ## PBMin
 
+```cpp
+PBMin(std::vector<PBConstraint> p_constraints, PBFormula p_costFunction)
+```
 
+```cpp
+std::vector<PBConstraint> getConstraints() const
+```
+
+```cpp
+PBFormula getCostFunction() const
+```
+
+```cpp
+int32_t getFirstFreshVariable() const
+```
+
+```cpp
+int64_t getCostFunctionMax() const
+```
+
+```cpp
+int64_t getCostFunctionMin() const
+```
 
 
 ## SatSolver
 
+```cpp
+static void solve(Cnf cnf)
+```
 
+```cpp
+static std::string solve2(Cnf cnf)
+```
 
 
 ## SearchStrategy
 
+```cpp
+virtual void init(const PBMin & problem) = 0
+```
 
+```cpp
+virtual void loop(void (Solver::*solve)(std::vector< int32_t > &, const std::vector< std::vector< int32_t > > &, bool &),std::vector< int32_t > & model, int64_t & min, bool &sat, Solver *solver, const PBMin &problem) = 0
+```
+
+```cpp
+virtual void end() = 0
+```
 
 
 ## SimpleTimeoutSolver
 
+```cpp
+SimpleTimeoutSolver(int seconds, SearchStrategy *p_searchStrategy, const PBMin & p_pbmin)
+```
 
+```cpp
+virtual void solver(std::vector< int32_t > & model, const std::vector< std::vector< int32_t > > & cnf, bool & sat) override
+```
 
 
 ## Solver
 
+```cpp
+Solver(SearchStrategy *p_searchStrategy, const PBMin & p_pbmin)
+```
 
+```cpp
+virtual bool run(std::vector< int32_t > & model, int64_t & min)
+```
+
+```cpp
+virtual void solver(std::vector< int32_t > & model, const std::vector< std::vector< int32_t > > & cnf, bool & sat)
+```
+
+```cpp
+virtual bool hasTimeoutOccurred()
+```
 
 
 ## VarsManager
 
+```cpp
+static VarsManager* getInstance()
+```
 
+```cpp
+int newId(const std::string & name  = "")
+```
 
+```cpp
+void freeId(int id)
+```
 
-## Class
+```cpp
+int getLastId()
+```
+
+```cpp
+void setLastId(int n)
+```
+
+```cpp
+void storeCuddWithId(int cudd, int id)
+```
+
+```cpp
+int getIdFromCudd(int cudd)
+```
+
+```cpp
+int getCuddFromId(int id)
+```
+
+```cpp
+BDD bddVar()
+```
+
+```cpp
+BDD bddVar(int i)
+```
+
+```cpp
+DdManager* getCuddMgr()
+```
+
+```cpp
+int getNumIds()
+```
+
+```cpp
+void clearInstance()
+```
