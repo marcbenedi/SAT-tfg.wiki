@@ -1,6 +1,6 @@
 TODO
 
 Reference-style:
-![alt text][logo]
+![Architecture of the Boolean formulae part][base_architecture]
 
-[base_architecture]: /resources/svg/Base-architecture.svg "Logo Title Text 2"
+[base_architecture]: /resources/svg/Base-architecture.svg "Architecture of the Boolean formulae part"
