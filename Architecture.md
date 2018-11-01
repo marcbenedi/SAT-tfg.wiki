@@ -7,3 +7,6 @@ TODO
 [base_architecture]: /resources/svg/Base-architecture.svg "Architecture of the Boolean formulae part"
 
 [pseudo-boolean-architecture]: /resources/svg/Iteration-2-Architecture-Simplified-UML.svg "Architecture of the Pseudo-Boolean formulae part"
+
+
+[[/resources/svg/Base-architecture.svg|ALT TEXT]]
