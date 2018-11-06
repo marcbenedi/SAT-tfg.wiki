@@ -188,6 +188,9 @@ Clause()
 ```cpp
 Clause(int n, ...)
 ```
+Initializes the class with n literals
+- n : the number of literals in the clause
+- ... : an array of literals of size *n*
 
 ```cpp
 void addVar(int v)
@@ -200,6 +203,7 @@ void print() const
 ```cpp
 std::string picosat() const
 ```
+Prints the Clause in [Picosat](http://fmv.jku.at/picosat/) format
 
 ```cpp
 void clear()
@@ -212,7 +216,7 @@ int getNumVars() const
 ```cpp
 int getVar(int i) const
 ```
-
+Returns the variable at position *i*
 
 ## Cnf
 
@@ -239,6 +243,9 @@ void addCnf(Cnf const & param)
 ```cpp
 void addUnsat()
 ```
+Adds the [empty clause] to the Cnf
+
+[empty clause]: https://en.wikipedia.org/wiki/Clause_(logic)#Empty_clauses
 
 ```cpp
 void print() const
@@ -247,6 +254,8 @@ void print() const
 ```cpp
 std::string picosat() const
 ```
+String representing the Cnf in Picosat format
+
 
 ```cpp
 void clear()
@@ -258,10 +267,18 @@ void clear()
 ```cpp
 static Cnf tseitin(Formula const & boolFunc)
 ```
+Generates a cnf equisatisfiable with the boolfunc using the [tesitin transformation](https://en.wikipedia.org/wiki/Tseytin_transformation)
+- boolFunc : a Formula
+
+Returns a Cnf equisatisfiable with the *boolFunc*
 
 ```cpp
 static Cnf convertToCnf(const BDD & bdd)
 ```
+Converts the BDD into a CNF
+- bdd : a BDD
+
+Returns a Cnf equisatisfiable with the *bdd*
 
 
 ## GeneralTimeoutSolver
@@ -269,10 +286,20 @@ static Cnf convertToCnf(const BDD & bdd)
 ```cpp
 GeneralTimeoutSolver(int seconds, SearchStrategy *p_searchStrategy, const PBMin & p_pbmin)
 ```
+Creates an object
+- seconds : maximum timeout
+- p_searchStrategy : search strategy used to find the minimum value for the cost function
+- p_pbmin : problem to be solved
+
 
 ```cpp
 virtual bool run(std::vector< int32_t > & model, int64_t & min) override
 ```
+Solves the problem
+- model : vector where the *model* will be stored
+- min : int where the minimum value for the cost function will be stored
+
+Retruns *true* if the problem is satisfiable. *False* otherwise
 
 
 ## LinearSearchStrategy
