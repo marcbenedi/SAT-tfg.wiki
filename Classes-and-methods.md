@@ -3,7 +3,7 @@
 ```cpp
 static BDD convertFormula(Formula const & boolFunc)
 ```
-
+Converts the given *Formula* to a *BDD*.
 
 ## BinarySearchStrategy
 
@@ -14,16 +14,28 @@ BinarySearchStrategy()
 ```cpp
 void init(const PBMin & problem) override
 ```
+Initializes the algorithm, must be called before *loop()* and *end()*.
+PBMin problem defines the problem to be solved.
 
 ```cpp
 void loop(void (Solver::*solve)(std::vector< int32_t > &, const std::vector< std::vector< int32_t > > &, bool &),std::vector< int32_t > & model, int64_t & min, bool &sat, Solver *solver, const PBMin & problem)override
 ```
+This function executes the binary search algorithm.
+Must be executed between *init()* and *end()*
+- solve : function which takes 3 arguments (model, cnf, sat) and solves the given cnf storing the assignment in *model* and storing in *sat* its satisfiability
+- model : a structure where model will be stored
+- min : a int64_t where the minimum value for the cost function will be stored
+- sat : a boolean where the satisfiability of the problem will be stored
+- solver : the solver used to solve this problem
+- problem : the problem to be solved
 
 ```cpp
 void end() override;
 ```
+Finishes the execution of this class, in this implementation it does nothing. Must be called after *loop()*
 
 ## BoolFunc
+This class should not be called by the user because it is designed as an internal class. See Formula for more information.
 
 ```cpp
 BoolFunc()
@@ -32,6 +44,7 @@ BoolFunc()
 ```cpp
 BoolFunc(const std::string & name)
 ```
+Builds a Boolean formula of the type *NOD_ID* identified by *name*.
 
 ```cpp
 BoolFunc(NodeType param_type, Formula const & param_child)
@@ -83,73 +96,88 @@ void setChild2(Formula const & c)
 ```cpp
 static Formula newNot(Formula const & f)
 ```
+Returns a new Formula which is equivalent to *not f*. The use of operators is more recommendable than this function.
 
 ```cpp
 static Formula newAnd(Formula
         const & a, Formula
         const & b)
 ```
+Returns a new Formula which is equivalent to *a and b*. The use of operators is more recommendable than this function.
 
 ```cpp
 static Formula newOr(Formula
         const & a, Formula
         const & b)
 ```
+Returns a new Formula which is equivalent to *a or b*. The use of operators is more recommendable than this function.
 
 ```cpp
 static Formula newXor(Formula
         const & a, Formula
         const & b) ;
 ```
+Returns a new Formula which is equivalent to *a xor b*. The use of operators is more recommendable than this function.
 
 ```cpp
 static Formula newLit(std::string var_name)
 ```
+Returns a new Formula which represents a Boolean variable identified by *var_name*
 
 ```cpp
 void print(int level=0) const
 ```
+Print the Formula as a tree. Useful for debugging.
 
 ```cpp
 Formula operator!(Formula const & f)
 ```
+Returns a new Formula which is equivalent to *not f*
 
 ```cpp
 Formula operator~(Formula const & f)
 ```
+Returns a new Formula which is equivalent to *not f*
 
 ```cpp
 Formula operator & (Formula const & a, Formula const & b)
 ```
+Returns a new Formula which is equivalent to *a and b*
 
 ```cpp
 Formula operator * (Formula const & a, Formula const & b)
 ```
+Returns a new Formula which is equivalent to *a and b*
 
 ```cpp
 Formula operator | (Formula const & a, Formula const & b)
 ```
+Returns a new Formula which is equivalent to *a or b*
 
 ```cpp
 Formula operator + (Formula const & a, Formula const & b)
 ```
+Returns a new Formula which is equivalent to *a or b*
 
 ```cpp
 Formula operator ^ (Formula const & a, Formula const & b)
 ```
+Returns a new Formula which is equivalent to *a xor b*
 
 ```cpp
 Formula operator += (const Formula & lhs, const Formula & rhs)
 ```
+The Formula *lhs* becomes *lhs or rhs*
 
 ```cpp
 Formula operator *= (const Formula & lhs, const Formula & rhs)
 ```
+The Formula *lhs* becomes *lhs and rhs*
 
 ```cpp
 Formula operator ^= (const Formula & lhs, const Formula & rhs)
 ```
-
+The Formula *lhs* becomes *lhs xor rhs*
 
 ## Clause
 
