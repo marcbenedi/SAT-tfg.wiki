@@ -28,3 +28,7 @@ This program converts *c* into a *CNF* using the *Tseitin* transformation. The o
 1 2 -3
 3
 ```
+
+## How to compile
+
+## How to execute

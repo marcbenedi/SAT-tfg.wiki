@@ -1,5 +1,16 @@
-# The knapsack problem
+# How to solve a pseudo-Boolean problem
 
+## The problem definition
+
+## Tools to solve the problem
+
+## Result's storage
+
+## Start the execution
+
+## The result
+
+# The knapsack problem
 ```cpp
 #include "PBConstraint.h"
 #include <vector>
@@ -15,13 +26,16 @@ int main() {
 	};
 	PBFormula costFunction({-15,-10,-9,-5},{1,2,3,4});
 
-	//HOW TO SOLVE IT?
+	//TOOLS TO SOLVE THE PROBLEM
 	LinearSearchStrategy bs;
 	PBMin m = PBMin(constraints, costFunction);
 	Solver s(&bs,m);
 
+	//VARIABLES WHERE THE RESULT WILL BE STORED
 	std::vector< int32_t > model;
 	int64_t min;
+
+	//START THE EXECUTION
 	bool sat = s.run(model,min);
 
 	//PRINT THE SOLUTION
@@ -37,10 +51,13 @@ int main() {
 ```
 http://www.mafy.lut.fi/study/DiscreteOpt/DYNKNAP.pdf
 
+
+```
 Is the problem satisfiable? 1  
 Which is the maximum value I can carry on? 29  
 How?  
 1 -2 3 4
+```
 
 ```cpp
 for (size_t i = 0; i < model.size(); i++) {
@@ -48,6 +65,7 @@ for (size_t i = 0; i < model.size(); i++) {
 }
 ```
 
+```
 Is the problem satisfiable? 1  
 Which is the maximum value I can carry on? 29  
 How?  
@@ -57,3 +75,4 @@ How?
 2 -103 -104 -105 -106 -107 -108 -109 -110 -111 -112 -113 -114 -115 -116 -117 -118 -119 -120 -121 -122 -123 -124 -125 126 127
 128 129 130 131 132 133 134 135 -136 -137 -138 -139 -140 -141 -142 -143 -144 -145 -146 -147 -148 -149 -150 -151 -152 -153 -15
 4 -155 -156 -157 -158 -159 -160 -161 -162 -163 -164 0
+```
