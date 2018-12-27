@@ -29,6 +29,18 @@ This program converts *c* into a *CNF* using the *Tseitin* transformation. The o
 3
 ```
 
-## How to compile
+## How to compile and execute
 
-## How to execute
+The fastest way to compile the file is placing it inside the library folder such as *SAT-tfg/main.cpp*
+
+Then execute
+```bash
+make main
+```
+This command compiles, links and executes the program.
+Alternatively, this three steps can be executed separately:
+```bash
+make compile_main
+make link_main
+./main
+```
