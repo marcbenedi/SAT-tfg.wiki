@@ -49,7 +49,6 @@ int main() {
 
 }
 ```
-http://www.mafy.lut.fi/study/DiscreteOpt/DYNKNAP.pdf
 
 
 ```
@@ -58,6 +57,8 @@ Which is the maximum value I can carry on? 29
 How?  
 1 -2 3 4
 ```
+
+## The code explained
 
 ```cpp
 for (size_t i = 0; i < model.size(); i++) {
