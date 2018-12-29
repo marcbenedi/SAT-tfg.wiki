@@ -55,7 +55,7 @@ This library has functionalities for two type of problems: Boolean logic and Pse
 
 #### Boolean formula
 
-Check (link) for full documentation.
+Check [Boolean formulas](https://github.com/marcbenedi/SAT-tfg/wiki/Boolean-formula) for full documentation.
 
 * Boolean formulas representation
 * CNF encodings
@@ -67,7 +67,7 @@ Check (link) for full documentation.
 
 #### Pseudo-Boolean optimisation
 
-Check (link) for full documentation.
+Check [Pseudo-Boolean minimisation](https://github.com/marcbenedi/SAT-tfg/wiki/Pseudo-Boolean-optimisation) for full documentation.
 
 * Pseudo-Boolean minimisation problems representation
 	* Pseudo-Boolean constraints

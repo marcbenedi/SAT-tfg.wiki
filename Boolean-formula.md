@@ -1,4 +1,17 @@
-## Boolean formulae
+## Table of contents
+* Features
+	* Boolean formulas representation
+	* CNF encodings
+		* Tseytin transformation
+		* Extracting primes transformation
+		* Mix transformation
+	* Execute a SAT Solver
+	* BDD conversion
+* Examples
+
+## Features
+
+### Boolean formulas representation
 
 This feature allows the representation of Boolean formulas.
 The class BoolFunc is the one with this responsibility.
@@ -8,7 +21,7 @@ The class BoolFunc is the one with this responsibility.
 Formula a = BoolFunc::newLit("a");
 ```
 This creates a Boolean formula with one literal, *a*.
-*To manipulate Boolean formulae always use Formula. BoolFunc is only used to declare literals.*
+**To manipulate Boolean formulae always use Formula. BoolFunc is only used to declare literals.**
 
 ```cpp
 #include "BoolFunc.h"
@@ -32,10 +45,10 @@ a += b; // a = a + b
 a *= b; //a = a * b
 ```
 
-## CNF encodings
+### CNF encodings
 Three encodings are implemented:
 
-### [Tseytin transformation](https://en.wikipedia.org/wiki/Tseytin_transformation)
+#### [Tseytin transformation](https://en.wikipedia.org/wiki/Tseytin_transformation)
 
 ```cpp
 #include "CnfConverter.h"
@@ -44,7 +57,7 @@ Formula f = ...;
 Cnf cnf = CnfConverter::tseitin(f);
 ```
 
-### Extracting primes transformation
+#### Extracting primes transformation
 
 ```cpp
 #include "CnfConverter.h"
@@ -55,7 +68,7 @@ BDD bdd = BDDConverter::convertFormula(f);
 Cnf cnf = CnfConverter::convertToCnf(bdd);
 ```
 
-### Mix transformation
+#### Mix transformation
 
 ```cpp
 #include "MixCNFConverter.h"
@@ -67,3 +80,9 @@ MixCNFConverter m = MixCNFConverter();
 m.convert(f);
 Cnf result = m.getResult();
 ```
+
+### Execute a SAT Solver
+
+### BDD conversion
+
+## Examples

@@ -1,6 +1,24 @@
-## Pseudo-Boolean minimisation
+## Table of contents
+* Features
+	* Pseudo-Boolean minimisation problems representation
+		* Pseudo-Boolean formula
+		* Pseudo-Boolean constraints
+		* Pseudo-Boolean minimisation problem
+	* How to solve it
+		* Search strategy
+			* Binary
+			* Linear
+		* Solver
+			* Without timeout
+			* Timeout per SAT solver execution
+			* Global timeout
+* Examples
 
-### Pseudo-Boolean formula
+## Features
+
+### Pseudo-Boolean minimisation problems representation
+
+#### Pseudo-Boolean formula
 
 Pseudo-Boolean formulae are represented with the class `PBFormula`. The first parameter are the coefficients and the second one the variables.
 ```cpp
@@ -8,7 +26,7 @@ PBFormula({1,5,3,4},{1,2,3,4});
 //x_1 + 5x_2 + 3x_3 + 4x_4
 ```
 As you can see, the Pseudo-Boolean formulas are linear.
-### Pseudo-Boolean constraint
+#### Pseudo-Boolean constraint
 
 Pseudo-Boolean constraints are represented with the class `PBConstraint`. The first parameter is a `PBFormula` and the second one is an `int64_t`.
 ```cpp
@@ -16,7 +34,7 @@ PBConstraint(PBFormula({1,5,3,4},{1,2,3,4}),8);
 //x_1 + 5x_2 + 3x_3 + 4x_4 <= 8
 ```
 
-### Pseudo-Boolean minimisation problem
+#### Pseudo-Boolean minimisation problem
 A Pseudo-Boolean minimisation problem has two components:
 * A set of pseudo-Boolean constraints
 * A cost function
@@ -30,7 +48,9 @@ PBMin m = PBMin(constraints, costFunction);
 
 ```
 
-### Search strategy
+### How to solve it
+
+#### Search strategy
 There are two search strategies:
 * Binary search
 ```cpp
@@ -47,7 +67,7 @@ These strategies define the order in which the possible values are tried.
 
 For example, if the cost function of the problem is `3x+y`, the possible minimum value is between 0 and 4. For example, if the selected search strategy is Linear search, the values will be selected like `4,3,2,1,0` until the minimum satisfiable value is found or no value is satisfiable.
 
-### Solver
+#### Solver
 
 Declaration of a problem:
 ```cpp
@@ -65,26 +85,16 @@ int64_t min;
 bool sat = s.run(model,min);
 ```
 
-## Timeouts
+##### Without timeout
 
-### Simple Timeout Solver
+##### Timeout per SAT solver execution
 
-### General Timeout Solver
+##### Global timeout
 
 
-# How to solve a pseudo-Boolean problem
+## Examples
 
-## The problem definition
-
-## Tools to solve the problem
-
-## Result's storage
-
-## Start the execution
-
-## The result
-
-# The knapsack problem
+### The knapsack problem
 ```cpp
 #include "PBConstraint.h"
 #include <vector>
@@ -124,7 +134,6 @@ int main() {
 }
 ```
 
-
 ```
 Is the problem satisfiable? 1  
 Which is the maximum value I can carry on? 29  
@@ -132,7 +141,7 @@ How?
 1 -2 3 4
 ```
 
-## The code explained
+#### The code explained
 
 ```cpp
 for (size_t i = 0; i < model.size(); i++) {
