@@ -1,10 +1,6 @@
 * [Home](https://github.com/marcbenedi/SAT-tfg/wiki)
-* [Features (with examples)](https://github.com/marcbenedi/SAT-tfg/wiki/Features-(with-examples))
-  * Boolean formulae
-  * CNF encodings
-  * Pseudo-Boolean minimisation
-  * Timeouts
+* [Boolean formulas](https://github.com/marcbenedi/SAT-tfg/wiki/Boolean-formula)
+* [Pseudo-Boolean minimisation](https://github.com/marcbenedi/SAT-tfg/wiki/Pseudo-Boolean-optimisation)
 * [Architecture](https://github.com/marcbenedi/SAT-tfg/wiki/Architecture)
 * [Examples](https://github.com/marcbenedi/SAT-tfg/wiki/Examples)
-
 * [Classes and methods](https://github.com/marcbenedi/SAT-tfg/wiki/Classes-and-methods)
