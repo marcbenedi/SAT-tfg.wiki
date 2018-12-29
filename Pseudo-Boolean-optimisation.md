@@ -51,7 +51,7 @@ PBMin m = PBMin(constraints, costFunction);
 ### How to solve it
 
 #### Search strategy
-There are two search strategies:
+There are two search strategies. These strategies define which strategy will be used to find the minim value:
 * Binary search
 ```cpp
 #include "BinarySearchStrategy.h"
@@ -63,34 +63,67 @@ BinarySearchStrategy bs;
 LinearSearchStrategy ls;
 ```
 
-These strategies define the order in which the possible values are tried.
-
 For example, if the cost function of the problem is `3x+y`, the possible minimum value is between 0 and 4. For example, if the selected search strategy is Linear search, the values will be selected like `4,3,2,1,0` until the minimum satisfiable value is found or no value is satisfiable.
 
 #### Solver
 
-Declaration of a problem:
+Solver is the class in charge of solving the problem.
+
+##### Without timeout
 ```cpp
-std::vector< PBConstraint > constraints = {
-    PBConstraint(PBFormula({1,5,3,4},{1,2,3,4}),8)
-};
-PBFormula costFunction({-15,-10,-9,-5},{1,2,3,4});
+...
+#include "Solver.h"
+
+std::vector< PBConstraint > constraints = ...;
+PBFormula costFunction(...,...);
+PBMin m = ...;
 
 BinarySearchStrategy bs;
-PBMin m = PBMin(constraints, costFunction);
-SimpleTimeoutSolver s(5,&bs,m);
+
+Solver s(&bs, m);
 
 std::vector< int32_t > model;
 int64_t min;
 bool sat = s.run(model,min);
 ```
 
-##### Without timeout
-
 ##### Timeout per SAT solver execution
+```cpp
+...
+#include "SimpleTimeoutSolver.h"
+
+std::vector< PBConstraint > constraints = ...;
+PBFormula costFunction(...,...);
+PBMin m = ...;
+
+BinarySearchStrategy bs;
+int timeout = 6;
+
+SimpleTimeoutSolver s(timeout, &bs, m);
+
+std::vector< int32_t > model;
+int64_t min;
+bool sat = s.run(model,min);
+```
 
 ##### Global timeout
+```cpp
+...
+#include "GeneralTimeoutSolver.h"
 
+std::vector< PBConstraint > constraints = ...;
+PBFormula costFunction(...,...);
+PBMin m = ...;
+
+BinarySearchStrategy bs;
+int timeout = 60;
+
+GeneralTimeoutSolver s(timeout, &bs, m);
+
+std::vector< int32_t > model;
+int64_t min;
+bool sat = s.run(model,min);
+```
 
 ## Examples
 
@@ -141,7 +174,9 @@ How?
 1 -2 3 4
 ```
 
-#### The code explained
+#### Printing the model
+
+The `for` iterates between `0` and `4`, which is the number of variables, because internally the software generates auxiliar variables to convert the problem into CNFs. The SAT solver generates a model for these variables also but we don't care about them. That's why we only print the variables we want to know their assignment.
 
 ```cpp
 for (size_t i = 0; i < model.size(); i++) {

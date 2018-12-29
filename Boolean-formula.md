@@ -83,6 +83,19 @@ Cnf result = m.getResult();
 
 ### Execute a SAT Solver
 
+```cpp
+#include "SatSolver.h"
+
+Cnf cnf = ...;
+std::cout << SatSolver::solve2(cnf) << std::endl;
+```
+
 ### BDD conversion
+```cpp
+#include "BDDConverter.h"
+
+Formula f = ...;
+BDD bdd = BDDConverter::convertFormula(f);
+```
 
 ## Examples
